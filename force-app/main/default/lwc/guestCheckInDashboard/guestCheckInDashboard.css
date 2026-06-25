@@ -1,0 +1,171 @@
+/* ─── Summary bar ─────────────────────────────────────────────────────────── */
+
+.summary-bar {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.summary-badge {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    font-weight: 600;
+    min-width: 10rem;
+}
+
+.summary-badge_checked-in {
+    background-color: #e8f5e9;
+    border-left: 4px solid #2e7d32;
+    color: #1b5e20;
+}
+
+.summary-badge_total {
+    background-color: #e3f2fd;
+    border-left: 4px solid #1565c0;
+    color: #0d47a1;
+}
+
+/* ─── Table ───────────────────────────────────────────────────────────────── */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.guest-table {
+    width: 100%;
+    min-width: 52rem;
+}
+
+.guest-table thead tr {
+    background-color: #f3f3f3;
+}
+
+/* Column widths */
+.col-name     { min-width: 9rem; }
+.col-host     { min-width: 8rem; }
+.col-company  { min-width: 8rem; }
+.col-purpose  { min-width: 7rem; }
+.col-checkin  { min-width: 8rem; }
+.col-checkout { min-width: 8rem; }
+.col-status   { min-width: 7rem; }
+.col-badge    { min-width: 5rem; }
+.col-action   { min-width: 8rem; width: 8rem; }
+
+/* ─── Active row highlight ────────────────────────────────────────────────── */
+
+.guest-row {
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.guest-row:hover {
+    background-color: #f5f5f5;
+}
+
+.guest-row_active {
+    background-color: #f1f8e9 !important;
+    border-left: 3px solid #2e7d32;
+}
+
+.guest-row_active:hover {
+    background-color: #e8f5e9 !important;
+}
+
+/* ─── Active dot indicator ────────────────────────────────────────────────── */
+
+.guest-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.active-dot {
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background-color: #2e7d32;
+    flex-shrink: 0;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
+}
+
+/* ─── Time cells ──────────────────────────────────────────────────────────── */
+
+.time-cell {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: #444;
+}
+
+/* ─── Status badges ───────────────────────────────────────────────────────── */
+
+:host .badge-checked-in lightning-badge,
+.badge-checked-in {
+    --sds-c-badge-color-background: #e8f5e9;
+    --sds-c-badge-text-color: #1b5e20;
+    --lwc-colorBorder: #2e7d32;
+}
+
+:host .badge-checked-out lightning-badge,
+.badge-checked-out {
+    --sds-c-badge-color-background: #e3f2fd;
+    --sds-c-badge-text-color: #0d47a1;
+    --lwc-colorBorder: #1565c0;
+}
+
+:host .badge-no-show lightning-badge,
+.badge-no-show {
+    --sds-c-badge-color-background: #fff8e1;
+    --sds-c-badge-text-color: #e65100;
+    --lwc-colorBorder: #ef6c00;
+}
+
+:host .badge-cancelled lightning-badge,
+.badge-cancelled {
+    --sds-c-badge-color-background: #f5f5f5;
+    --sds-c-badge-text-color: #757575;
+    --lwc-colorBorder: #bdbdbd;
+}
+
+/* ─── Inline check-in form panel ─────────────────────────────────────────── */
+
+.form-panel {
+    border: 1px solid #d8edff;
+    border-radius: 0.25rem;
+    background-color: #f0f8ff;
+    overflow: hidden;
+}
+
+.form-panel__header {
+    display: flex;
+    align-items: center;
+    padding: 0.625rem 1rem;
+    background-color: #d8edff;
+    border-bottom: 1px solid #b3d9ff;
+    font-weight: 600;
+    color: #0d47a1;
+}
+
+.form-panel__body {
+    padding: 1rem;
+}
+
+.form-panel__actions {
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid #d8edff;
+    padding-top: 0.75rem;
+}
+
+/* ─── Empty state ─────────────────────────────────────────────────────────── */
+
+.empty-icon {
+    --lwc-colorTextIconDefault: #c9c7c5;
+}

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status__c</fullName>
+    <label>Status</label>
+    <description>The current state of the check-in record. Primary trigger field for Flow automation (e.g., notify host on Checked In, update badge log on Checked Out).</description>
+    <inlineHelpText>Update this field to reflect the guest's current status. Automation may fire when this value changes.</inlineHelpText>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Checked In</fullName>
+                <default>true</default>
+                <label>Checked In</label>
+            </value>
+            <value>
+                <fullName>Checked Out</fullName>
+                <default>false</default>
+                <label>Checked Out</label>
+            </value>
+            <value>
+                <fullName>No Show</fullName>
+                <default>false</default>
+                <label>No Show</label>
+            </value>
+            <value>
+                <fullName>Cancelled</fullName>
+                <default>false</default>
+                <label>Cancelled</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

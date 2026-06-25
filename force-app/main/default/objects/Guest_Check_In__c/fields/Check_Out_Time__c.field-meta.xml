@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Check_Out_Time__c</fullName>
+    <label>Check-Out Time</label>
+    <description>The date and time the guest left the office. Null indicates the guest is still on premises. Used for duration reporting and security audits.</description>
+    <inlineHelpText>Record when the guest returns their badge and exits. Leave blank if the guest is still in the building.</inlineHelpText>
+    <type>DateTime</type>
+</CustomField>

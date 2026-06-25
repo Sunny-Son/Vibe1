@@ -1,0 +1,8 @@
+{
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/bower_components": true,
+    "**/.sfdx": true
+  },
+  "vibes.salesforce.defaultOrg": "orgFarm4Vibe1"
+}

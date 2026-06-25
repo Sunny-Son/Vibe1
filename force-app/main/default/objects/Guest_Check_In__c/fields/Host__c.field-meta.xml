@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Host__c</fullName>
+    <label>Host</label>
+    <description>The Salesforce user the guest is visiting. Used for notifications and reporting on who receives guests.</description>
+    <inlineHelpText>Select the employee the guest is here to see.</inlineHelpText>
+    <type>Lookup</type>
+    <referenceTo>User</referenceTo>
+    <relationshipLabel>Guest Check-Ins</relationshipLabel>
+    <relationshipName>Guest_Check_Ins</relationshipName>
+    <required>false</required>
+    <deleteConstraint>SetNull</deleteConstraint>
+</CustomField>

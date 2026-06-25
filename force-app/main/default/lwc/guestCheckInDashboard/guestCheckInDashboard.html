@@ -1,0 +1,229 @@
+<template>
+    <lightning-card title="Guest Check-In Dashboard" icon-name="standard:visit_templates">
+
+        <!-- Header toolbar -->
+        <div slot="actions">
+            <lightning-button-group>
+                <lightning-button
+                    label={formToggleLabel}
+                    icon-name={formToggleIcon}
+                    variant={formToggleVariant}
+                    onclick={handleToggleForm}>
+                </lightning-button>
+                <lightning-button
+                    label="Refresh"
+                    icon-name="utility:refresh"
+                    onclick={handleRefresh}>
+                </lightning-button>
+            </lightning-button-group>
+        </div>
+
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+
+            <!-- ── Inline check-in form ─────────────────────────────────── -->
+            <template lwc:if={isFormOpen}>
+                <div class="form-panel slds-m-bottom_medium">
+                    <div class="form-panel__header">
+                        <lightning-icon icon-name="utility:add" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                        <span class="slds-text-heading_small">Quick Check-In</span>
+                    </div>
+                    <div class="form-panel__body">
+                        <lightning-record-edit-form
+                            object-api-name="Guest_Check_In__c"
+                            onsuccess={handleFormSuccess}
+                            onerror={handleFormError}
+                            onsubmit={handleFormSubmit}>
+
+                            <lightning-messages></lightning-messages>
+
+                            <div class="slds-grid slds-wrap slds-gutters_small">
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                    <lightning-input-field field-name="Host__c" required></lightning-input-field>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                    <lightning-input-field field-name="Purpose_of_Visit__c" required></lightning-input-field>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                    <lightning-input-field field-name="Company__c"></lightning-input-field>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                    <lightning-input-field field-name="Phone__c"></lightning-input-field>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                    <lightning-input-field field-name="Badge_Number__c"></lightning-input-field>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                    <lightning-input-field field-name="Check_In_Time__c"></lightning-input-field>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1">
+                                    <lightning-input-field field-name="Notes__c"></lightning-input-field>
+                                </div>
+                            </div>
+
+                            <div class="slds-m-top_medium form-panel__actions">
+                                <lightning-button
+                                    label="Cancel"
+                                    onclick={handleToggleForm}
+                                    class="slds-m-right_x-small">
+                                </lightning-button>
+                                <lightning-button
+                                    type="submit"
+                                    variant="brand"
+                                    label={submitLabel}
+                                    disabled={isSubmitting}>
+                                </lightning-button>
+                            </div>
+
+                        </lightning-record-edit-form>
+                    </div>
+                </div>
+            </template>
+
+            <!-- ── Summary badges ──────────────────────────────────────── -->
+            <div class="summary-bar slds-m-bottom_medium">
+                <div class="summary-badge summary-badge_checked-in">
+                    <lightning-icon icon-name="utility:user" size="x-small" class="slds-m-right_xx-small"></lightning-icon>
+                    <span class="slds-text-heading_small slds-m-right_xx-small">{checkedInCount}</span>
+                    <span class="slds-text-body_small">Currently Inside</span>
+                </div>
+                <div class="summary-badge summary-badge_total">
+                    <lightning-icon icon-name="utility:list" size="x-small" class="slds-m-right_xx-small"></lightning-icon>
+                    <span class="slds-text-heading_small slds-m-right_xx-small">{totalCount}</span>
+                    <span class="slds-text-body_small">Total Today</span>
+                </div>
+            </div>
+
+            <!-- ── Filter tabs ─────────────────────────────────────────── -->
+            <lightning-tabset variant="scoped" active-tab-value={activeFilter} onselect={handleFilterChange}>
+                <lightning-tab label="All Guests" value="all"></lightning-tab>
+                <lightning-tab label="Checked In" value="Checked In"></lightning-tab>
+                <lightning-tab label="Checked Out" value="Checked Out"></lightning-tab>
+                <lightning-tab label="No Show / Cancelled" value="other"></lightning-tab>
+            </lightning-tabset>
+
+            <!-- ── Loading state ───────────────────────────────────────── -->
+            <template lwc:if={isLoading}>
+                <div class="slds-align_absolute-center slds-p-around_large">
+                    <lightning-spinner alternative-text="Loading guests" size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <!-- ── Error state ─────────────────────────────────────────── -->
+            <template lwc:elseif={hasError}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-top_small" role="alert">
+                    <lightning-icon icon-name="utility:error" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                    <h2>{errorMessage}</h2>
+                </div>
+            </template>
+
+            <!-- ── Empty state ─────────────────────────────────────────── -->
+            <template lwc:elseif={isEmpty}>
+                <div class="slds-illustration slds-illustration_small slds-align_absolute-center slds-p-around_large">
+                    <lightning-icon icon-name="utility:groups" size="large" variant="bare" class="empty-icon"></lightning-icon>
+                    <div class="slds-m-top_medium slds-text-align_center">
+                        <h3 class="slds-text-heading_medium slds-text-color_weak">No guests found</h3>
+                        <p class="slds-text-body_regular slds-text-color_weak">No records match the current filter.</p>
+                    </div>
+                </div>
+            </template>
+
+            <!-- ── Guest table ─────────────────────────────────────────── -->
+            <template lwc:else>
+                <div class="table-wrapper slds-m-top_small">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered guest-table"
+                           role="grid"
+                           aria-label="Guest Check-In Records">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th scope="col" class="col-name">
+                                    <div class="slds-truncate slds-text-title_caps" title="Guest / Record">Guest / Record</div>
+                                </th>
+                                <th scope="col" class="col-host">
+                                    <div class="slds-truncate slds-text-title_caps" title="Host">Host</div>
+                                </th>
+                                <th scope="col" class="col-company">
+                                    <div class="slds-truncate slds-text-title_caps" title="Company">Company</div>
+                                </th>
+                                <th scope="col" class="col-purpose">
+                                    <div class="slds-truncate slds-text-title_caps" title="Purpose">Purpose</div>
+                                </th>
+                                <th scope="col" class="col-checkin">
+                                    <div class="slds-truncate slds-text-title_caps" title="Check-In">Check-In</div>
+                                </th>
+                                <th scope="col" class="col-checkout">
+                                    <div class="slds-truncate slds-text-title_caps" title="Check-Out">Check-Out</div>
+                                </th>
+                                <th scope="col" class="col-status">
+                                    <div class="slds-truncate slds-text-title_caps" title="Status">Status</div>
+                                </th>
+                                <th scope="col" class="col-badge">
+                                    <div class="slds-truncate slds-text-title_caps" title="Badge">Badge</div>
+                                </th>
+                                <th scope="col" class="col-action">
+                                    <div class="slds-truncate slds-text-title_caps" title="Action">Action</div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={filteredRecords} for:item="row">
+                                <tr key={row.id}
+                                    class={row.rowClass}
+                                    data-id={row.id}
+                                    onclick={handleRowClick}>
+                                    <td data-label="Guest / Record" class="col-name">
+                                        <div class="slds-truncate guest-name-cell">
+                                            <template lwc:if={row.isCheckedIn}>
+                                                <span class="active-dot" title="Currently checked in" aria-label="Currently checked in"></span>
+                                            </template>
+                                            <a href="javascript:void(0);" data-id={row.id} onclick={handleRowClick} class="slds-truncate">
+                                                {row.name}
+                                            </a>
+                                        </div>
+                                    </td>
+                                    <td data-label="Host" class="col-host">
+                                        <div class="slds-truncate">{row.hostName}</div>
+                                    </td>
+                                    <td data-label="Company" class="col-company">
+                                        <div class="slds-truncate">{row.company}</div>
+                                    </td>
+                                    <td data-label="Purpose" class="col-purpose">
+                                        <div class="slds-truncate">{row.purpose}</div>
+                                    </td>
+                                    <td data-label="Check-In" class="col-checkin">
+                                        <div class="slds-truncate time-cell">{row.checkInFormatted}</div>
+                                    </td>
+                                    <td data-label="Check-Out" class="col-checkout">
+                                        <div class="slds-truncate time-cell">{row.checkOutFormatted}</div>
+                                    </td>
+                                    <td data-label="Status" class="col-status">
+                                        <lightning-badge label={row.status} class={row.badgeClass}></lightning-badge>
+                                    </td>
+                                    <td data-label="Badge" class="col-badge">
+                                        <div class="slds-truncate">{row.badgeNumber}</div>
+                                    </td>
+                                    <td data-label="Action" class="col-action" onclick={handleActionCellClick}>
+                                        <template lwc:if={row.isCheckedIn}>
+                                            <lightning-button
+                                                label={row.checkOutLabel}
+                                                icon-name="utility:logout"
+                                                size="small"
+                                                variant="destructive-text"
+                                                disabled={row.isCheckingOut}
+                                                data-id={row.id}
+                                                onclick={handleCheckOut}>
+                                            </lightning-button>
+                                        </template>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="slds-text-body_small slds-text-color_weak slds-m-top_x-small">
+                    Showing {filteredRecords.length} of {records.length} records
+                </p>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

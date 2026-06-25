@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Check_In_Time__c</fullName>
+    <label>Check-In Time</label>
+    <description>The date and time the guest arrived at the office. Used to calculate visit duration and report on traffic patterns.</description>
+    <inlineHelpText>Record the exact date and time the guest signed in at reception.</inlineHelpText>
+    <type>DateTime</type>
+</CustomField>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Phone__c</fullName>
+    <label>Phone</label>
+    <description>The guest's contact phone number. Used for emergency contact and follow-up communications.</description>
+    <inlineHelpText>Enter the guest's mobile or direct phone number including country code if international.</inlineHelpText>
+    <type>Phone</type>
+</CustomField>

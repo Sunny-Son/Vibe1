@@ -1,0 +1,42 @@
+<template>
+    <div class="page-header">
+        <div class="slds-page-header">
+            <div class="slds-page-header__row">
+                <div class="slds-page-header__col-title">
+                    <div class="slds-media">
+                        <template lwc:if={iconName}>
+                            <div class="slds-media__figure">
+                                <lightning-icon
+                                    icon-name={iconName}
+                                    size="large"
+                                    class="slds-page-header__icon">
+                                </lightning-icon>
+                            </div>
+                        </template>
+                        <div class="slds-media__body">
+                            <div class="slds-page-header__name">
+                                <div class="slds-page-header__name-title">
+                                    <h1>
+                                        <span class="slds-page-header__title slds-truncate" title={title}>
+                                            {title}
+                                        </span>
+                                    </h1>
+                                </div>
+                            </div>
+                            <template lwc:if={subtitle}>
+                                <p class="slds-page-header__name-meta slds-m-top_xx-small">{subtitle}</p>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+                <template lwc:if={hasActions}>
+                    <div class="slds-page-header__col-actions">
+                        <div class="slds-page-header__controls">
+                            <slot name="actions"></slot>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+</template>
